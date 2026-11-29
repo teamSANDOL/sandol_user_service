@@ -21,10 +21,11 @@
             <div class="sandori-status-icon sandori-status-success">✓</div>
 
             <header class="sandori-header">
-                <h1 class="sandori-action-title">${msg("infoTitle")}</h1>
+                <h1 class="sandori-action-title"><#if messageHeader??>${kcSanitize(msg("${messageHeader}"))?no_esc}<#else>${msg("infoTitle")}</#if></h1>
                 <p class="sandori-action-subtitle"><#if message?has_content>${kcSanitize(message.summary)?no_esc}<#else>${msg("infoDefaultMessage")}</#if></p>
             </header>
 
+            <#if !skipLink??>
             <div class="sandori-action-stack">
                 <#if pageRedirectUri??>
                     <a class="sandori-btn sandori-btn-login" href="${pageRedirectUri}">${msg("continueAction")}</a>
@@ -36,6 +37,7 @@
                     <a class="sandori-btn sandori-btn-login" href="${url.loginUrl}">${msg("backToLogin")}</a>
                 </#if>
             </div>
+            </#if>
         </div>
     </#if>
 </@layout.registrationLayout>

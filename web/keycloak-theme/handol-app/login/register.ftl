@@ -1,6 +1,7 @@
 <#import "template.ftl" as layout>
 <#import "parts.ftl" as parts>
 <#import "register-fields.ftl" as fields>
+<#import "consents.ftl" as consent>
 <#-- 오류 단계 계산: 서버 오류가 있는 단계로 열어 준다. 2단계에 둘 속성이 없으면 한 화면으로 보인다. -->
 <#assign step1Error = messagesPerField.existsError('password', 'password-confirm')>
 <#assign step2Error = messagesPerField.existsError('termsAccepted')>
@@ -66,14 +67,14 @@
                         </div>
                         <div class="sandori-reg-step" data-reg-step="2">
                             <@fields.attributeFields step='2'/>
-                            <@consents/>
+                            <@consent.list checked=termsPrev termsName="termsAccepted"/>
                             <@captcha/>
                         </div>
                         <button type="button" class="sandori-btn sandori-reg-next" data-action="reg-next">${msg("registerNext")}</button>
                     <#else>
                         <div class="sandori-reg-step" data-reg-step="1">
                             <@fields.attributeFields step='all'/>
-                            <@consents/>
+                            <@consent.list checked=termsPrev termsName="termsAccepted"/>
                             <@captcha/>
                         </div>
                     </#if>
@@ -87,21 +88,7 @@
                 </div>
             </footer>
 
-            <#-- 개인정보 수집·이용 바텀시트 -->
-            <dialog id="sheet-privacy" class="sandori-sheet" aria-labelledby="sheet-privacy-title">
-                <div class="sandori-sheet-head"><h2 id="sheet-privacy-title">${msg("privacyRequired")}</h2><button type="button" class="sandori-sheet-close" data-sheet-close aria-label="${msg("closeLabel")}">&times;</button></div>
-                <div class="sandori-sheet-body">
-                    <table class="sandori-table">
-                        <thead><tr><th scope="col">${msg("tableKind")}</th><th scope="col">${msg("tableItems")}</th><th scope="col">${msg("tablePurpose")}</th><th scope="col">${msg("tablePeriod")}</th></tr></thead>
-                        <tbody>
-                            <tr><th scope="row">${msg("kindRequired")}</th><td>${msg("privReqItems")}</td><td>${msg("privReqPurpose")}</td><td>${msg("privPeriod")}</td></tr>
-                            <tr><th scope="row">${msg("kindOptional")}</th><td>${msg("privOptItems")}</td><td>${msg("privOptPurpose")}</td><td>${msg("privPeriod")}</td></tr>
-                        </tbody>
-                    </table>
-                    <p class="sandori-sheet-note">${msg("privNote")}</p>
-                    <a class="sandori-sheet-link" href="${properties.privacyPolicyUrl}" target="_blank" rel="noopener noreferrer">${msg("privacyPolicyLink")}</a>
-                </div>
-            </dialog>
+            <@consent.privacySheet/>
 
 
             <#list profile.html5DataAnnotations?keys as key>
@@ -110,45 +97,6 @@
         </div>
     </#if>
 </@layout.registrationLayout>
-
-<#macro consents>
-    <section class="sandori-consents" aria-labelledby="consents-title">
-        <h2 id="consents-title" class="sandori-sr-only">${msg("termsTitle")}</h2>
-        <label class="sandori-check-row sandori-consent-all" for="consent-all">
-            <input id="consent-all" type="checkbox" data-consent-all>
-            <span class="sandori-checkmark" aria-hidden="true"></span>
-            <span>${msg("consentAll")}</span>
-        </label>
-        <div class="sandori-consent-item">
-            <label class="sandori-check-row" for="consent-terms">
-                <input id="consent-terms" type="checkbox" name="termsAccepted" value="true" required data-consent<#if termsPrev> checked</#if>>
-                <span class="sandori-checkmark" aria-hidden="true"></span>
-                <span>${msg("termsRequired")}</span>
-            </label>
-            <a class="sandori-info-btn" href="${properties.termsUrl}" target="_blank" rel="noopener noreferrer" aria-label="${msg("termsViewLabel")}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 9v4.5"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg></a>
-        </div>
-        <div class="sandori-consent-item">
-            <label class="sandori-check-row" for="consent-privacy">
-                <input id="consent-privacy" type="checkbox" required data-consent<#if termsPrev> checked</#if>>
-                <span class="sandori-checkmark" aria-hidden="true"></span>
-                <span>${msg("privacyRequired")}</span>
-            </label>
-            <button type="button" class="sandori-info-btn" data-sheet-open="sheet-privacy" aria-label="${msg("privacyViewLabel")}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 9v4.5"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg></button>
-        </div>
-        <div class="sandori-consent-item">
-            <label class="sandori-check-row" for="consent-overseas">
-                <input id="consent-overseas" type="checkbox" required data-consent<#if termsPrev> checked</#if>>
-                <span class="sandori-checkmark" aria-hidden="true"></span>
-                <span>${msg("overseasRequired")}</span>
-            </label>
-            <a class="sandori-info-btn" href="${properties.overseasTransferUrl}" target="_blank" rel="noopener noreferrer" aria-label="${msg("overseasViewLabel")}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="M10 9v4.5"/><circle cx="10" cy="6.2" r=".6" fill="currentColor"/></svg></a>
-        </div>
-        <#-- 서버에는 termsAccepted 하나만 간다(이용약관 체크박스가 name 을 가짐). 필수 3개를 모두 required 로 두어 HTML 만으로도 3개 모두 체크해야 제출된다. JS 는 전체 동의·버튼 활성만 돕는다. -->
-        <#if messagesPerField.existsError('termsAccepted')>
-            <span class="sandori-field-error" role="alert">${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}</span>
-        </#if>
-    </section>
-</#macro>
 
 <#macro captcha>
     <#if recaptchaRequired??>

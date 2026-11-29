@@ -98,6 +98,36 @@
         field.setAttribute('aria-invalid', 'true');
     }
 
+    function allChecked(boxes) {
+        return Array.prototype.every.call(boxes, function (c) { return c.checked; });
+    }
+
+    // 전체 동의 ↔ 개별 동의. onChange 는 체크 상태가 바뀐 뒤 버튼 활성 등을 다시 계산한다.
+    function bindConsents(boxes, consentAll, onChange) {
+        boxes.forEach(function (c) { c.addEventListener('change', onChange); });
+        if (consentAll) {
+            consentAll.addEventListener('change', function () {
+                boxes.forEach(function (c) { c.checked = consentAll.checked; });
+                onChange();
+            });
+        }
+    }
+
+    // 소셜 첫 가입 화면: 동의를 모두 해야 저장 버튼이 켜진다(AIA 취소 버튼은 제외).
+    function initReview(form) {
+        var boxes = form.querySelectorAll('[data-consent]');
+        var consentAll = form.querySelector('[data-consent-all]');
+        var submit = form.querySelector('button[type="submit"]:not([name="cancel-aia"])');
+        function sync() {
+            var ok = allChecked(boxes);
+            if (consentAll) { consentAll.checked = ok; }
+            if (submit) { submit.disabled = !ok; }
+        }
+        bindConsents(boxes, consentAll, sync);
+        window.addEventListener('pageshow', sync);
+        sync();
+    }
+
     function initRegister(root) {
         var form = root.querySelector('form');
         var back = root.querySelector('[data-action="reg-back"]');
@@ -151,18 +181,12 @@
             return ok;
         }
 
-        function consentsOk() {
-            var all = true;
-            consents.forEach(function (c) { if (!c.checked) { all = false; } });
-            return consents.length === 0 || all;
-        }
-
         function sync() {
             var step = root.getAttribute('data-step');
             if (next) {
                 next.disabled = !(firstStep && stepValid(firstStep, true));
             }
-            var okConsents = consentsOk();
+            var okConsents = allChecked(consents);
             if (consentAll) { consentAll.checked = consents.length > 0 && okConsents; }
             if (submit) {
                 var needFirst = !twoSteps && firstStep ? stepValid(firstStep, true) : true;
@@ -193,13 +217,7 @@
             if (event.target && event.target.id) { touched[event.target.id] = true; sync(); }
         });
 
-        consents.forEach(function (c) { c.addEventListener('change', sync); });
-        if (consentAll) {
-            consentAll.addEventListener('change', function () {
-                consents.forEach(function (c) { c.checked = consentAll.checked; });
-                sync();
-            });
-        }
+        bindConsents(consents, consentAll, sync);
 
         if (twoSteps) {
             next.addEventListener('click', function () { if (!next.disabled) { setStep(2); } });
@@ -268,6 +286,8 @@
         var register = document.querySelector('.sandori-register');
         if (login) { initLogin(login); }
         if (register) { initRegister(register); }
+        var review = document.getElementById('kc-idp-review-profile-form');
+        if (review) { initReview(review); }
         initSheets();
         // 중복 제출 방지는 단계 차단 등 다른 submit 핸들러가 preventDefault 한 뒤에 걸리도록 마지막에 등록한다.
         document.querySelectorAll('form.sandori-form').forEach(guardSubmit);

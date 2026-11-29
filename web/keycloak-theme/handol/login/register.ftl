@@ -94,6 +94,11 @@
         <div id="kc-registration-terms-text" class="sandori-terms-text">
             ${msg("termsText")?no_esc}
         </div>
+        <label class="sandori-check-row" for="ageConfirm">
+            <input id="ageConfirm" type="checkbox" required>
+            <span class="sandori-checkmark" aria-hidden="true"></span>
+            <span>${msg("ageRequired")} <span class="sandori-required" aria-hidden="true">*</span></span>
+        </label>
         <label class="sandori-check-row" for="termsAccepted">
             <input id="termsAccepted" name="termsAccepted" value="true" type="checkbox" required aria-invalid="<#if messagesPerField.existsError('termsAccepted')>true<#else>false</#if>">
             <span class="sandori-checkmark" aria-hidden="true"></span>
