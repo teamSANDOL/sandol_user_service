@@ -1,4 +1,4 @@
-<#-- Keycloak 26.8.1 base template.ftl 복사본. 바뀐 곳은 <title> 한 줄뿐(화면별 탭 제목). -->
+<#-- Keycloak 26.8.1 base template.ftl 복사본. 바뀐 곳은 <title>(화면별 탭 제목)과, 템플릿이 화면 밖에 그리는 아이디 표시·「다른 방법 시도」에 붙인 테마 class 뿐. -->
 <#import "footer.ftl" as loginFooter>
 <#import "theme-resources.ftl" as themeResourceTags>
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false>
@@ -160,9 +160,9 @@
                 </div>
             <#else>
                 <#nested "show-username">
-                <div id="kc-username" class="${properties.kcFormGroupClass!}">
+                <div id="kc-username" class="sandori-action-stack">
                     <label id="kc-attempted-username">${auth.attemptedUsername}</label>
-                    <a id="reset-login" href="${url.loginRestartFlowUrl}" aria-label="${msg("restartLoginTooltip")}">
+                    <a id="reset-login" class="sandori-text-link" href="${url.loginRestartFlowUrl}" aria-label="${msg("restartLoginTooltip")}">
                         <div class="kc-login-tooltip">
                             <i class="${properties.kcResetFlowIcon!}"></i>
                             <span class="kc-tooltip-text">${msg("restartLoginTooltip")}</span>
@@ -193,9 +193,9 @@
 
           <#if auth?has_content && auth.showTryAnotherWayLink()>
               <form id="kc-select-try-another-way-form" action="${url.loginAction}" method="post">
-                  <div class="${properties.kcFormGroupClass!}">
+                  <div class="sandori-action-stack">
                       <input type="hidden" name="tryAnotherWay" value="on"/>
-                      <a href="#" id="try-another-way"
+                      <a href="#" id="try-another-way" class="sandori-text-link"
                          onclick="document.forms['kc-select-try-another-way-form'].requestSubmit();return false;">${msg("doTryAnotherWay")}</a>
                   </div>
               </form>
