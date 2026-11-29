@@ -9,7 +9,7 @@
             <div class="sandori-body">
                 <@parts.appIcon small=true/>
                 <h1 class="sandori-action-title">${msg("doLogIn")}</h1>
-                <#if message?has_content>
+                <#if message?has_content && !messagesPerField.existsError('totp')>
                     <div class="sandori-message sandori-message-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</div>
                 </#if>
                 <form id="kc-otp-login-form" class="sandori-form" action="${url.loginAction}" method="post" onsubmit="login.disabled = true; return true;">
