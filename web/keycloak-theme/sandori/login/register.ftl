@@ -117,6 +117,11 @@
                             ${msg("termsText")?no_esc}
                         </div>
                         <div class="sandori-checkbox-group">
+                            <label class="sandori-check-row sandori-terms-row" for="ageConfirm">
+                                <input tabindex="9" id="ageConfirm" type="checkbox" required>
+                                <span class="sandori-checkmark" aria-hidden="true"></span>
+                                <span class="sandori-check-label">${msg("ageRequired")} <span class="sandori-required" aria-hidden="true">*</span></span>
+                            </label>
                             <label class="sandori-check-row sandori-terms-row" for="termsAccepted">
                                 <input tabindex="9" id="termsAccepted" name="termsAccepted" value="true" type="checkbox" required aria-invalid="<#if messagesPerField.existsError('termsAccepted')>true</#if>">
                                 <span class="sandori-checkmark" aria-hidden="true"></span>
