@@ -1,0 +1,56 @@
+<#import "template.ftl" as layout>
+<#import "parts.ftl" as parts>
+<#import "password-commons.ftl" as passwordCommons>
+<@layout.registrationLayout displayInfo=false displayMessage=false; section>
+    <#if section = "header">
+        ${msg("webauthn-registration-title")}
+    <#elseif section = "form">
+        <@parts.frame title=msg("webauthn-registration-title")>
+            <form id="register" class="sandori-form" action="${url.loginAction}" method="post">
+                <input type="hidden" id="clientDataJSON" name="clientDataJSON"/>
+                <input type="hidden" id="attestationObject" name="attestationObject"/>
+                <input type="hidden" id="publicKeyCredentialId" name="publicKeyCredentialId"/>
+                <input type="hidden" id="authenticatorLabel" name="authenticatorLabel"/>
+                <input type="hidden" id="transports" name="transports"/>
+                <input type="hidden" id="authenticatorAttachment" name="authenticatorAttachment"/>
+                <input type="hidden" id="error" name="error"/>
+                <@passwordCommons.logoutOtherSessions/>
+            </form>
+        <script type="module">
+            <#outputformat "JavaScript">
+            import { registerByWebAuthn } from "${url.resourcesPath}/js/webauthnRegister.js";
+            const registerButton = document.getElementById('registerWebAuthn');
+            registerButton.addEventListener("click", function() {
+                const input = {
+                    challenge : ${challenge?c},
+                    userid : ${userid?c},
+                    username : ${username?c},
+                    signatureAlgorithms : [<#list signatureAlgorithms as sigAlg>${sigAlg?c},</#list>],
+                    rpEntityName : ${rpEntityName?c},
+                    rpId : ${rpId?c},
+                    attestationConveyancePreference : ${attestationConveyancePreference?c},
+                    authenticatorAttachment : ${authenticatorAttachment?c},
+                    requireResidentKey : ${requireResidentKey?c},
+                    residentKey : ${residentKey?c},
+                    userVerificationRequirement : ${userVerificationRequirement?c},
+                    createTimeout : ${createTimeout?c},
+                    excludeCredentialIds : ${excludeCredentialIds?c},
+                    initLabel : ${msg("webauthn-registration-init-label")?c},
+                    initLabelPrompt : ${msg("webauthn-registration-init-label-prompt")?c},
+                    errmsg : ${msg("webauthn-unsupported-browser-text")?c}
+                };
+                registerByWebAuthn(input);
+            }, { once: true });
+            </#outputformat>
+        </script>
+            <div class="sandori-action-stack">
+                <input type="submit" class="sandori-btn" id="registerWebAuthn" value="${msg("doRegisterSecurityKey")}"/>
+            </div>
+            <#if !isSetRetry?has_content && isAppInitiatedAction?has_content>
+            <form id="kc-webauthn-settings-form" class="sandori-form" action="${url.loginAction}" method="post">
+                <button type="submit" class="sandori-btn sandori-btn-secondary" id="cancelWebAuthnAIA" name="cancel-aia" value="true">${msg("doCancel")}</button>
+            </form>
+            </#if>
+        </@parts.frame>
+    </#if>
+</@layout.registrationLayout>
