@@ -543,8 +543,7 @@
   "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": false,
   "webAuthnPolicyPasswordlessAcceptableAaguids": [],
   "webAuthnPolicyPasswordlessExtraOrigins": [],
-  "users": [
-    {
+  "users": [ {
       "id": "4cbda83e-72ae-40eb-9745-57124a9ab18f",
       "username": "service-account-auth-relay",
       "emailVerified": false,
@@ -565,8 +564,7 @@
       },
       "notBefore": 0,
       "groups": []
-    },
-    {
+    }, {
       "id": "1c5845ce-4105-44e6-a268-915720e7ab04",
       "username": "service-account-sandol-kakao-bot",
       "emailVerified": false,
@@ -587,8 +585,7 @@
       },
       "notBefore": 0,
       "groups": []
-    },
-    {
+    }, {
       "id": "6d935940-d4c5-4800-93c1-c2c6e0bd3944",
       "username": "service-account-sandol-meal-service",
       "emailVerified": false,
@@ -620,104 +617,7 @@
       },
       "notBefore": 0,
       "groups": []
-    },
-    {
-      "id": "ed046ed2-19a2-4807-b648-6af46e2cf881",
-      "username": "test",
-      "firstName": "test",
-      "lastName": "user",
-      "email": "test@sio2.kr",
-      "emailVerified": false,
-      "attributes": {
-        "locale": [
-          "ko"
-        ]
-      },
-      "enabled": true,
-      "createdTimestamp": 1762491072615,
-      "totp": false,
-      "credentials": [
-        {
-          "id": "f9e032e1-7e0f-4cd8-87ba-0eb51954c43e",
-          "type": "password",
-          "userLabel": "My password",
-          "createdDate": 1762491083535,
-          "secretData": "{\"value\":\"S1E6DIKFsv5Kgg4MIjDNC8fPZv3lLHJRL1pP5wNnk70=\",\"salt\":\"8FoTVL3gUmmo5B5w4T3Spw==\",\"additionalParameters\":{}}",
-          "credentialData": "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-        }
-      ],
-      "disableableCredentialTypes": [],
-      "requiredActions": [],
-      "realmRoles": [
-        "default-roles-sandori"
-      ],
-      "notBefore": 0,
-      "groups": []
-    },
-    {
-      "id": "71c9bdd5-f261-483a-b59d-90e110f08376",
-      "username": "test_admin",
-      "firstName": "석영",
-      "lastName": "홍",
-      "email": "tjrdud030330@gmail.com",
-      "emailVerified": false,
-      "enabled": true,
-      "createdTimestamp": 1769087258732,
-      "totp": false,
-      "credentials": [
-        {
-          "id": "b684d3f4-1001-44eb-b52b-102d8723ae31",
-          "type": "password",
-          "userLabel": "My password",
-          "createdDate": 1769087274860,
-          "secretData": "{\"value\":\"Q9/QS8vTzFqmHFsU3O9U0kvHZ2qRhQzpIjoRWZcgVjg=\",\"salt\":\"/QcSCrsS1kTmgKw3x8yBYg==\",\"additionalParameters\":{}}",
-          "credentialData": "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-        }
-      ],
-      "disableableCredentialTypes": [],
-      "requiredActions": [],
-      "realmRoles": [
-        "global_admin",
-        "default-roles-sandori"
-      ],
-      "notBefore": 0,
-      "groups": []
-    },
-    {
-      "id": "b27fccdf-a1db-42e9-9027-e003193e4cf7",
-      "username": "tjrdud0330",
-      "firstName": "Seokyoung",
-      "lastName": "Hong",
-      "email": "tjrdud0330@naver.com",
-      "emailVerified": false,
-      "attributes": {
-        "locale": [
-          "ko"
-        ]
-      },
-      "enabled": true,
-      "createdTimestamp": 1768741468376,
-      "totp": false,
-      "credentials": [
-        {
-          "id": "f4763d8e-69d6-49e4-b27e-83e6bdfbaa5f",
-          "type": "password",
-          "userLabel": "My password",
-          "createdDate": 1768741531746,
-          "secretData": "{\"value\":\"orRz/fP352lqEAohC8DiQf/uFQyx2dHobLsEztydyfY=\",\"salt\":\"uam/Q4PvXJ9Ne1yh6J4gAQ==\",\"additionalParameters\":{}}",
-          "credentialData": "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
-        }
-      ],
-      "disableableCredentialTypes": [],
-      "requiredActions": [],
-      "realmRoles": [
-        "global_admin",
-        "default-roles-sandori"
-      ],
-      "notBefore": 0,
-      "groups": []
-    }
-  ],
+    } ],
   "scopeMappings": [
     {
       "clientScope": "offline_access",
