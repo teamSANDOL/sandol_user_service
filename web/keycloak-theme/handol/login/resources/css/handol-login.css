@@ -825,3 +825,25 @@ a.sandori-btn { text-decoration: none; text-align: center; }
 #kc-form-wrapper > .sandori-form { margin-top: 32px; }
 /* 템플릿이 틀 위에 아이디를 그리는 화면은 틀을 화면 높이로 늘리지 않는다 */
 body:has(#kc-username) .sandori-auth-container { min-height: auto; }
+
+/* Google 브랜드 가이드(light): 흰 배경, #747775 1px 테두리, 표준 색 G */
+.sandori-social-btn.sandori-social-google,
+.sandori-btn.sandori-btn-google {
+    border: 1px solid #747775;
+    background: #FFFFFF;
+    color: #1F1F1F;
+}
+
+.sandori-social-btn.sandori-social-google img {
+    width: 22px;
+    height: 22px;
+}
+
+.sandori-btn.sandori-btn-google {
+    gap: 10px;
+}
+
+.sandori-btn-google img {
+    width: 18px;
+    height: 18px;
+}
