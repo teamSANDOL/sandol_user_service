@@ -41,7 +41,11 @@
                 <div id="kc-social-providers" class="sandori-action-stack">
                     <p class="sandori-input-message">${msg("identity-provider-login-label")}</p>
                     <#list social.providers as p>
-                        <a data-once-link id="social-${p.alias}" class="sandori-btn sandori-btn-secondary" href="${p.loginUrl}">${p.displayName!p.alias}</a>
+                        <#if p.alias?lower_case == "google">
+                            <a data-once-link id="social-${p.alias}" class="sandori-btn sandori-btn-secondary sandori-btn-google" href="${p.loginUrl}"><img src="${url.resourcesPath}/img/google-logo.svg" alt="">${msg("socialLoginGoogle")}</a>
+                        <#else>
+                            <a data-once-link id="social-${p.alias}" class="sandori-btn sandori-btn-secondary" href="${p.loginUrl}">${p.displayName!p.alias}</a>
+                        </#if>
                     </#list>
                 </div>
             </#if>

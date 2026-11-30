@@ -8,7 +8,7 @@ Keycloak은 client마다 다른 로그인 테마를 쓸 수 있다. 이 저장�
 | `handol-app` | `web/keycloak-theme/handol-app/login/` | 앱 client `handol-app` 전용. `handol`을 부모로 두고 로그인·가입·비밀번호 찾기 화면만 앱 디자인(Figma 2:3964·2:4015·2:4057)으로 덮어쓴다 |
 | `sandori` | `web/keycloak-theme/sandori/` | 챗봇 client(auth-relay 경유)와 realm 기본값. 기존 디자인, '산돌이' |
 
-- 이메일 테마는 realm 단위라서 `sandori/email`만 있고 client별로 나뉘지 않는다.
+- 이메일 테마는 realm 단위라서 client별로 나뉘지 않는다. `handol/email`(한돌이)과 `sandori/email`(산돌이)이 있고, Realm settings → Themes → Email theme 으로 고른다.
 - 테마 디렉터리 이름은 realm·client 설정이 참조하므로 바꾸지 않는다.
 
 ## client 구분
