@@ -800,3 +800,28 @@ textarea.sandori-input {
         border: 1px solid ButtonText;
     }
 }
+
+/* --------------------------------------------------------------------------
+   계정 작업 화면 (탈퇴 / OTP / 보안키 / 복구 코드 / 동의)
+   -------------------------------------------------------------------------- */
+.sandori-btn-danger { background: var(--sandori-danger); }
+.sandori-btn:disabled { opacity: 0.5; cursor: default; }
+a.sandori-btn { text-decoration: none; text-align: center; }
+.sandori-list { padding-left: 18px; text-align: left; }
+.sandori-info-card p + p,
+.sandori-info-card .sandori-list { margin-top: 8px; }
+.sandori-qr { display: block; width: 200px; max-width: 100%; margin: 8px auto; }
+.sandori-secret { word-break: break-all; font-family: monospace; }
+.sandori-codes { columns: 2; list-style: none; font-family: monospace; }
+.sandori-code-actions { display: flex; gap: 8px; width: 100%; margin: 12px 0; }
+.sandori-client-logo { max-width: 120px; margin-top: 16px; }
+.sandori-password { display: flex; gap: 8px; width: 100%; }
+.sandori-password .sandori-input { flex: 1; min-width: 0; }
+.sandori-password-toggle { border: 0; background: none; color: var(--sandori-muted); font-size: 12px; cursor: pointer; }
+.sandori-password-toggle::after { content: attr(aria-label); }
+#kc-username { text-align: center; }
+#kc-username .kc-login-tooltip i { display: none; }
+#kc-form { width: 100%; }
+#kc-form-wrapper > .sandori-form { margin-top: 32px; }
+/* 템플릿이 틀 위에 아이디를 그리는 화면은 틀을 화면 높이로 늘리지 않는다 */
+body:has(#kc-username) .sandori-auth-container { min-height: auto; }

@@ -106,6 +106,12 @@ docker exec keycloak rm -rf /opt/keycloak/data/tmp/kc-gzip-cache
 docker restart keycloak
 ```
 
+## 계정 작업 화면
+
+- 탈퇴 확인·프로필/이메일 수정·로그아웃·계정 연결·OTP·인증 수단 삭제·패스키·복구 코드·아이디/비밀번호 분리 로그인·권한 동의 화면(17개)은 `handol` 에 있고 `handol-app` 은 상속한다(`login-update-profile`·`logout-confirm` 은 앱 전용 파일).
+- Keycloak 26.8.1 base 템플릿의 form action·input name·hidden 필드·script 를 그대로 둔다. Keycloak 을 올리면 base 와 다시 대조한다.
+- 공통 틀은 `parts.ftl` 의 `frame`, 「다른 기기에서 로그아웃」 체크박스는 `password-commons.ftl` 이다.
+
 ## kcadm 예시
 
 값은 placeholder다. 관리자 비밀번호는 환경 변수로 넘기고 명령 줄에 적지 않는다.
