@@ -17,9 +17,12 @@
 
                 <div class="sandori-info-card">${msg("emailVerifyInfo")}</div>
 
-                <form id="kc-verify-email-form" class="sandori-form" action="${url.loginAction}" method="post">
-                    <button class="sandori-btn" type="submit">${msg("resendVerifyEmail")}</button>
-                </form>
+                <div class="sandori-action-stack">
+                    <a class="sandori-btn" href="${url.loginAction}">${msg("emailVerifyContinue")}</a>
+                    <form id="kc-verify-email-form" class="sandori-form" action="${url.loginAction}" method="post">
+                        <button class="sandori-btn sandori-btn-secondary" type="submit">${msg("resendVerifyEmail")}</button>
+                    </form>
+                </div>
 
                 <div class="sandori-footer-link-block">
                     <a href="${url.loginUrl}">${msg("backToLogin")}</a>
