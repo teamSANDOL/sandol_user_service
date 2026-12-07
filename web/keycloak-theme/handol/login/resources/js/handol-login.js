@@ -156,7 +156,32 @@
         });
     }
 
+    var RECHECK_KEY = 'handolVerifyRecheckAt';
+    var RECHECK_TTL_MS = 30000;
+
+    // 재발송 없이 인증 상태를 다시 확인한다. session_code 없는 GET은 Keycloak이 required action을 재평가만 한다.
+    function initVerifyEmail(button) {
+        var notice = document.getElementById('kc-verify-not-yet');
+        try {
+            var at = Number(sessionStorage.getItem(RECHECK_KEY));
+            sessionStorage.removeItem(RECHECK_KEY);
+            if (notice && at && Date.now() - at < RECHECK_TTL_MS) {
+                notice.hidden = false;
+            }
+        } catch (e) { /* 저장소를 못 쓰면 안내만 생략한다 */ }
+        button.addEventListener('click', function () {
+            try { sessionStorage.setItem(RECHECK_KEY, String(Date.now())); } catch (e) { /* 위와 같다 */ }
+            var url = new URL(window.location.href);
+            url.searchParams.delete('session_code');
+            window.location.assign(url.toString());
+        });
+    }
+
     ready(function () {
+        var verify = document.getElementById('kc-verify-recheck');
+        if (verify) {
+            initVerifyEmail(verify);
+        }
         var login = document.querySelector('.sandori-login');
         var register = document.querySelector('.sandori-register');
         if (login) {

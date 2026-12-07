@@ -15,10 +15,13 @@
                     <div class="sandori-message sandori-message-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</div>
                 </#if>
 
+                <div class="sandori-message sandori-message-warning" id="kc-verify-not-yet" role="alert" hidden>${msg("emailVerifyNotYet")}</div>
+
                 <div class="sandori-info-card">${msg("emailVerifyInfo")}</div>
 
                 <div class="sandori-action-stack">
-                    <a class="sandori-btn" href="${url.loginAction}">${msg("emailVerifyContinue")}</a>
+                    <#-- 재발송 없이 상태만 다시 확인한다: session_code 없는 GET은 requiredActionChallenge로 처리된다(handol-login.js). -->
+                    <button class="sandori-btn" type="button" id="kc-verify-recheck">${msg("emailVerifyContinue")}</button>
                     <form id="kc-verify-email-form" class="sandori-form" action="${url.loginAction}" method="post">
                         <button class="sandori-btn sandori-btn-secondary" type="submit">${msg("resendVerifyEmail")}</button>
                     </form>

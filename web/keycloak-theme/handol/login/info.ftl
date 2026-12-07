@@ -1,5 +1,6 @@
 <#import "template.ftl" as layout>
 <#import "parts.ftl" as parts>
+<#assign isEmailConfirm = messageHeader?? && messageHeader == msg("confirmEmailAddressVerificationHeader")>
 <@layout.registrationLayout displayInfo=false displayMessage=false; section>
     <#if section = "header">
         <#if messageHeader??>${kcSanitize(msg("${messageHeader}"))?no_esc}<#else>${msg("infoTitle")}</#if>
@@ -17,7 +18,7 @@
                     <#if pageRedirectUri??>
                         <a class="sandori-btn" href="${pageRedirectUri}">${msg("continueAction")}</a>
                     <#elseif actionUri??>
-                        <a class="sandori-btn" href="${actionUri}">${msg("continueAction")}</a>
+                        <a class="sandori-btn" href="${actionUri}"><#if isEmailConfirm>${msg("confirmEmailVerifyButton")}<#else>${msg("continueAction")}</#if></a>
                     <#elseif client?? && client.baseUrl?has_content>
                         <a class="sandori-btn" href="${client.baseUrl}">${msg("backToService")}</a>
                     <#else>
