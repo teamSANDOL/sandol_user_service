@@ -159,46 +159,9 @@
     var RECHECK_KEY = 'handolVerifyRecheckAt';
     var RECHECK_TTL_MS = 30000;
 
-    var CHANNEL_NAME = 'handol-login';
-    var SIGNAL_KEY = 'handolLoginSignal';
-    var VERIFIED = 'email-verified';
-
-    // 탭 사이 신호: BroadcastChannel, 미지원이면 localStorage 이벤트. 탭 닫기는 브라우저가 막아 안내만 한다.
-    function sendSignal(type) {
-        try {
-            if (window.BroadcastChannel) {
-                var channel = new BroadcastChannel(CHANNEL_NAME);
-                channel.postMessage({ type: type });
-                channel.close();
-                return;
-            }
-            localStorage.setItem(SIGNAL_KEY, type + ':' + Date.now());
-        } catch (e) { /* 신호를 못 보내도 로그인 진행에는 영향이 없다 */ }
-    }
-
-    function onSignal(type, handler) {
-        try {
-            if (window.BroadcastChannel) {
-                var channel = new BroadcastChannel(CHANNEL_NAME);
-                channel.onmessage = function (event) {
-                    if (event.data && event.data.type === type) { handler(); }
-                };
-                return;
-            }
-            window.addEventListener('storage', function (event) {
-                if (event.key === SIGNAL_KEY && event.newValue && event.newValue.indexOf(type + ':') === 0) { handler(); }
-            });
-        } catch (e) { /* 수신할 수 없으면 기존 동작 그대로다 */ }
-    }
-
     // 재발송 없이 인증 상태를 다시 확인한다. session_code 없는 GET은 Keycloak이 required action을 재평가만 한다.
     function initVerifyEmail(button) {
         var notice = document.getElementById('kc-verify-not-yet');
-        var otherTab = document.getElementById('kc-verify-other-tab');
-        onSignal(VERIFIED, function () {
-            if (otherTab) { otherTab.hidden = false; }
-            if (notice) { notice.hidden = true; }
-        });
         try {
             var at = Number(sessionStorage.getItem(RECHECK_KEY));
             sessionStorage.removeItem(RECHECK_KEY);
@@ -215,9 +178,6 @@
     }
 
     ready(function () {
-        if (document.querySelector('[data-handol-signal="' + VERIFIED + '"]')) {
-            sendSignal(VERIFIED);
-        }
         var verify = document.getElementById('kc-verify-recheck');
         if (verify) {
             initVerifyEmail(verify);

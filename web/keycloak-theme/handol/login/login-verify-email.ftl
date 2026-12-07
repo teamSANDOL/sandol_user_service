@@ -15,7 +15,6 @@
                     <div class="sandori-message sandori-message-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</div>
                 </#if>
 
-                <div class="sandori-message sandori-message-success" id="kc-verify-other-tab" role="status" hidden>${msg("emailVerifyOtherTabDone")}</div>
                 <div class="sandori-message sandori-message-warning" id="kc-verify-not-yet" role="alert" hidden>${msg("emailVerifyNotYet")}</div>
 
                 <div class="sandori-info-card">${msg("emailVerifyInfo")}</div>
