@@ -156,7 +156,29 @@
         });
     }
 
+    var RECHECK_KEY = 'handolVerifyRecheckAt';
+    var RECHECK_TTL_MS = 30000;
+
+    // 이동은 링크(session_code 없는 GET)가 맡고, 여기서는 '아직 인증되지 않았어요' 안내 플래그만 처리한다.
+    function initVerifyEmail(link) {
+        var notice = document.getElementById('kc-verify-not-yet');
+        try {
+            var at = Number(sessionStorage.getItem(RECHECK_KEY));
+            sessionStorage.removeItem(RECHECK_KEY);
+            if (notice && at && Date.now() - at < RECHECK_TTL_MS) {
+                notice.hidden = false;
+            }
+        } catch (e) { /* 저장소를 못 쓰면 안내만 생략한다 */ }
+        link.addEventListener('click', function () {
+            try { sessionStorage.setItem(RECHECK_KEY, String(Date.now())); } catch (e) { /* 위와 같다 */ }
+        });
+    }
+
     ready(function () {
+        var verify = document.getElementById('kc-verify-recheck');
+        if (verify) {
+            initVerifyEmail(verify);
+        }
         var login = document.querySelector('.sandori-login');
         var register = document.querySelector('.sandori-register');
         if (login) {
