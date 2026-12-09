@@ -20,8 +20,10 @@
                 <div class="sandori-info-card">${msg("emailVerifyInfo")}</div>
 
                 <div class="sandori-action-stack">
-                    <#-- 재발송 없이 상태만 다시 확인한다: session_code 없는 GET은 requiredActionChallenge로 처리된다(handol-login.js). -->
-                    <button class="sandori-btn" type="button" id="kc-verify-recheck">${msg("emailVerifyContinue")}</button>
+                    <#-- 재발송 없이 상태만 다시 확인한다: session_code를 뺀 required-action GET은 requiredActionChallenge로만 처리된다.
+                         session_code가 붙으면 processAction으로 메일이 재발송되므로 절대 넣지 않는다. JS는 안내 플래그만 얹는다(handol-login.js). -->
+                    <#assign recheckQuery = url.loginAction?keep_after("?")?split("&")?filter(p -> !p?starts_with("session_code="))?join("&")>
+                    <a class="sandori-btn" id="kc-verify-recheck" href="${url.loginAction?keep_before("?")}?${recheckQuery}">${msg("emailVerifyContinue")}</a>
                     <form id="kc-verify-email-form" class="sandori-form" action="${url.loginAction}" method="post">
                         <button class="sandori-btn sandori-btn-secondary" type="submit">${msg("resendVerifyEmail")}</button>
                     </form>

@@ -159,8 +159,8 @@
     var RECHECK_KEY = 'handolVerifyRecheckAt';
     var RECHECK_TTL_MS = 30000;
 
-    // 재발송 없이 인증 상태를 다시 확인한다. session_code 없는 GET은 Keycloak이 required action을 재평가만 한다.
-    function initVerifyEmail(button) {
+    // 이동은 링크(session_code 없는 GET)가 맡고, 여기서는 '아직 인증되지 않았어요' 안내 플래그만 처리한다.
+    function initVerifyEmail(link) {
         var notice = document.getElementById('kc-verify-not-yet');
         try {
             var at = Number(sessionStorage.getItem(RECHECK_KEY));
@@ -169,11 +169,8 @@
                 notice.hidden = false;
             }
         } catch (e) { /* 저장소를 못 쓰면 안내만 생략한다 */ }
-        button.addEventListener('click', function () {
+        link.addEventListener('click', function () {
             try { sessionStorage.setItem(RECHECK_KEY, String(Date.now())); } catch (e) { /* 위와 같다 */ }
-            var url = new URL(window.location.href);
-            url.searchParams.delete('session_code');
-            window.location.assign(url.toString());
         });
     }
 
