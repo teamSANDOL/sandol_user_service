@@ -31,7 +31,7 @@ Keycloak은 client마다 다른 로그인 테마를 쓸 수 있다. 이 저장�
 - Review Profile 의 필수 동의 3개도 같은 방식이다(`name` 없음, 서버 기록 없음). 개인정보 수집·이용 안내(항목·목적·보유 기간·거부권)는 handol-app 은 시트, handol·sandori 는 체크박스 아래 글상자에 보인다. 문구 키(`priv*`, `kind*`, `table*`, `*ViewLabel`)는 handol-app·handol·sandori 메시지에 각각 있으므로 바꿀 때 함께 고친다.
 - 약관·처리방침·국외 이전 주소는 각 테마 `theme.properties` 의 `termsUrl`·`privacyPolicyUrl`·`overseasTransferUrl`(handol·handol-app 은 handol.app, sandori 는 sandori.kr).
 - handol-app 의 동의 마크업은 `consents.ftl` 하나를 가입 폼과 Review Profile 이 같이 쓴다.
-- sandori·handol 의 아이디 가입 폼에는 국외 이전 동의 체크가 없다(이번 변경 범위 밖).
+- sandori·handol 의 아이디 가입 폼에는 국외 이전 동의 체크가 없다.
 - Review Profile 화면 구성: 만 14세·동의 3개 + **값이 비어 있는 필수 항목**. 서버 검증 오류가 있는 항목은 값이 있어도 보인다. 값이 있는 아이디·이메일은 `editAccountFields`(접힘)를 펼쳐 고칠 수 있다. 같은 계정이 있어「정보 다시 확인하기」로 돌아오면 검증 오류 없이 화면이 다시 뜨기 때문이다. 나머지 값은 hidden 으로 그대로 보내고, 비어 있는 선택 항목은 보내지 않는다. 입력칸이 없으면 제목·버튼은 `termsPageTitle`·`termsAcceptButton` 이다. 분류는 `idp-review.ftl`(`handol` 의 것을 `handol-app` 이 상속한다. `sandori` 는 같은 내용의 복사본이라 함께 고친다).
 - 필수 작업 `TERMS_AND_CONDITIONS` 는 쓰지 않는다.
 - Review Profile 화면은 first broker login 에서만 나온다(프로필 수정·VERIFY_PROFILE 의 `login-update-profile.ftl` 에는 없다). 계정이 만들어지기 전이므로 이탈하면 계정이 남지 않는다. 이미 연결된 계정의 재로그인에는 나오지 않고, 같은 이메일의 기존 계정에 연결하는 첫 로그인에는 나온다.
@@ -134,18 +134,8 @@ docker exec -e KC_ADMIN_PW keycloak sh -c '
 - 부모 `handol`은 수정하지 않는다. `handol-app/login/`에는 바뀐 템플릿·CSS·JS·메시지만 있고 나머지는 상속한다.
 - 화면 구성: 로그인(소셜·시작화면·로그인 상태 유지 없음, 뒤로 화살표 없음), 회원가입 1→2단계(같은 form, 2단계에서 동의 3개), 비밀번호 찾기, 정보 확인·계정 연결·약관·로그아웃·안내.
 - 나이 확인「만 14세 이상입니다(필수)」을 받고, 필수 동의 3개(이용약관·개인정보 수집·이용·국외 이전)는 서버에 `termsAccepted` 하나로 합쳐 보낸다(3개 모두 체크해야 값이 전송됨). user profile 속성은 추가하지 않는다.
-- handol-app 의 약관·처리방침·국외 이전 안내 주소는 `handol-app/login/theme.properties`의 `termsUrl`, `privacyPolicyUrl`, `overseasTransferUrl` 세 줄만 고치면 된다.
 - 오류·안내 문구가 구분해 보여 주는 범위는 Keycloak base 테마와 같다. 잘못된 입력·사용자 없음·임시/영구 잠김(`invalidUserMessage`, `accountTemporarilyDisabledMessage`, `accountPermanentlyDisabledMessage`)은 「아이디 또는 비밀번호가 맞지 않아요.」 한 문구, 비활성 계정(`accountDisabledMessage`)·`invalidUsernameMessage`·`invalidPasswordMessage`는 base처럼 별도 문구다. 세션 만료 문구는 한돌이 말투로 바꿨다.
 - 앱 client 요건: public client, Standard flow, PKCE S256 필수, redirect URI `app.handol.student://oauthredirect`·`kr.sandori.handori://oauthredirect`, offline_access 허용.
-
-### 적용
-
-```bash
-# 서브모듈 갱신 후 테마 캐시를 지우고 재시작
-docker exec keycloak rm -rf /opt/keycloak/data/tmp/kc-gzip-cache
-docker restart keycloak
-# client 의 Login theme 을 handol-app 으로 (위 kcadm 예시에서 attributes.login_theme=handol-app)
-```
 
 ### 롤백
 
