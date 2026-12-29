@@ -26,6 +26,7 @@
 | [docs/architecture.md](docs/architecture.md) | **처음 볼 문서.** Keycloak이 하는 일, 이 레포가 끼워지는 구조, 동작하는 때, 반영 방법 |
 | [docs/keycloak-login-themes.md](docs/keycloak-login-themes.md) | client별 테마, 나이 확인과 동의, 운영 설정 |
 | [docs/account-deletion.md](docs/account-deletion.md) | 회원 탈퇴 확장의 설정, 화면, 빌드, 오류 로그 |
+| [docs/conventions.md](docs/conventions.md) | 새 코드를 둘 곳, 코드 규칙, 정해지지 않은 것 |
 | [sandol-auth: 인증 흐름](https://github.com/teamSANDOL/sandol-auth/blob/main/docs/auth/flows.md) | 여러 서비스에 걸친 로그인과 탈퇴 흐름 |
 
 `base_data/`에는 realm 설정의 예시가 있습니다. 운영 설정은 Keycloak DB에 있으며, 이 파일과 다를 수 있습니다.

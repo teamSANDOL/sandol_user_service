@@ -46,6 +46,8 @@ flowchart LR
 | `keycloak/extensions/user-deletion/` | 회원 탈퇴 확장의 소스와 테스트 |
 | `base_data/` | realm 설정 예시 |
 
+새 코드를 둘 곳과 코드 규칙은 [conventions.md](conventions.md)에 있습니다.
+
 Apple 로그인 확장의 소스는 이 레포에 없습니다. 공개 프로젝트를 고쳐 만든 [apple-identity-provider-keycloak](https://github.com/teamSANDOL/apple-identity-provider-keycloak)에서 빌드합니다.
 
 ## 동작하는 때

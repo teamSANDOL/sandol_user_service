@@ -9,6 +9,7 @@
 | 구조, 반영 방법 | `docs/architecture.md` |
 | 로그인 화면, 동의, 메일 | `docs/keycloak-login-themes.md` |
 | 회원 탈퇴 확장 | `docs/account-deletion.md` |
+| 코드 작성 | `docs/conventions.md` |
 | 여러 서비스에 걸친 인증 흐름 | 아래 인증 정본 |
 
 인증 정본은 `sandol-auth` 레포에 있습니다. 복제(clone)하지 말고 다음 명령으로 읽습니다. 실패하면 추측하지 말고 멈춘 뒤 실패를 알립니다.
