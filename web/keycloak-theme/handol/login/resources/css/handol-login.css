@@ -735,6 +735,10 @@ textarea.sandori-input {
 .sandori-status-warning { background: #FEF7E0; color: #7A4F00; }
 .sandori-status-error { background: #FCE8E6; color: var(--sandori-danger); }
 
+/* 쿠키 오류에서 로그인을 자동으로 다시 여는 동안(handol-restart.js): 오류 내용 대신 안내만 보인다. */
+.handol-restarting #kc-cookie-not-found ~ * { display: none; }
+.handol-restarting #kc-cookie-not-found ~ .sandori-restart-notice { display: block; }
+
 .sandori-action-title {
     margin-top: 24px;
     font-size: 22px;
